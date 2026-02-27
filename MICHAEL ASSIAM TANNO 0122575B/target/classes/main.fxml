@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.template.ui.mainController"
+            style="-fx-background-color: #f2f4f7; -fx-font-family: 'Arial';">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-background-color: #1f3a5f; -fx-padding: 22;">
+            <Label text="STUDENT RECORD MANAGEMENT SYSTEM"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 20px;
+                          -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- LEFT PANEL - ACTIONS -->
+    <left>
+        <VBox spacing="16"
+              style="-fx-padding: 22; -fx-background-color: #e6e9ef;"
+              prefWidth="230">
+
+            <Button text="Add Student"
+                    onAction="#handleAddStudent"
+                    style="-fx-background-color: #2f4f6f;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;
+                           -fx-font-weight: bold;"/>
+
+            <Button text="Edit Selected"
+                    onAction="#handleEditStudent"
+                    style="-fx-background-color: #3b6ea5;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;"/>
+
+            <Button text="Delete Selected"
+                    onAction="#handleDeleteStudent"
+                    style="-fx-background-color: #8b1e3f;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;"/>
+
+            <Button text="Refresh"
+                    onAction="#handleRefresh"
+                    style="-fx-background-color: #4a6572;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;"/>
+
+            <Separator style="-fx-padding: 8 0;"/>
+
+            <Label text="GPA Threshold"
+                   style="-fx-font-size: 14px;
+                          -fx-font-weight: bold;"/>
+
+            <TextField fx:id="gpaThresholdField"
+                       style="-fx-font-size: 14px;"/>
+
+            <Label text="Sort By"
+                   style="-fx-font-size: 14px;
+                          -fx-font-weight: bold;"/>
+
+            <ComboBox fx:id="sortByComboBox"
+                      style="-fx-font-size: 14px;">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Name"/>
+                        <String fx:value="GPA"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <Button text="Generate Report"
+                    onAction="#handleOpenReportWindow"
+                    style="-fx-background-color: #2c3e50;
+                           -fx-text-fill: white;
+                           -fx-font-size: 14px;
+                           -fx-font-weight: bold;"/>
+        </VBox>
+    </left>
+
+    <!-- CENTER TABLE -->
+    <center>
+        <TableView fx:id="studentTable"
+                   style="-fx-font-size: 15px;
+                          -fx-background-color: white;">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="110"/>
+                <TableColumn fx:id="colName" text="Name" prefWidth="170"/>
+                <TableColumn fx:id="colProgramme" text="Programme" prefWidth="150"/>
+                <TableColumn fx:id="colLevel" text="Level" prefWidth="90"/>
+                <TableColumn fx:id="colGpa" text="GPA" prefWidth="90"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="110"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- BOTTOM FORM -->
+    <bottom>
+        <GridPane hgap="12" vgap="12"
+                  style="-fx-padding: 20; -fx-background-color: #dde3ea;">
+
+            <Label text="Student ID"
+                   GridPane.rowIndex="0" GridPane.columnIndex="0"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="studentIdField"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"
+                       style="-fx-font-size: 14px;"/>
+
+            <Label text="Full Name"
+                   GridPane.rowIndex="0" GridPane.columnIndex="2"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="nameField"
+                       GridPane.rowIndex="0" GridPane.columnIndex="3"
+                       style="-fx-font-size: 14px;"/>
+
+            <Label text="Programme"
+                   GridPane.rowIndex="1" GridPane.columnIndex="0"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="programmeField"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"
+                       style="-fx-font-size: 14px;"/>
+
+            <Label text="Level"
+                   GridPane.rowIndex="1" GridPane.columnIndex="2"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="levelField"
+                       GridPane.rowIndex="1" GridPane.columnIndex="3"
+                       style="-fx-font-size: 14px;"/>
+
+            <Label text="GPA"
+                   GridPane.rowIndex="2" GridPane.columnIndex="0"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="gpaField"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"
+                       style="-fx-font-size: 14px;"/>
+
+            <Label text="Email"
+                   GridPane.rowIndex="2" GridPane.columnIndex="2"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="emailField"
+                       GridPane.rowIndex="2" GridPane.columnIndex="3"
+                       style="-fx-font-size: 14px;"/>
+
+            <Label text="Phone"
+                   GridPane.rowIndex="3" GridPane.columnIndex="0"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="phoneField"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1"
+                       style="-fx-font-size: 14px;"/>
+
+            <Label text="Status"
+                   GridPane.rowIndex="3" GridPane.columnIndex="2"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <ComboBox fx:id="statusBox"
+                      GridPane.rowIndex="3" GridPane.columnIndex="3"
+                      style="-fx-font-size: 14px;"/>
+
+        </GridPane>
+    </bottom>
+
+</BorderPane>
